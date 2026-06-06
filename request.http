@@ -1,0 +1,119 @@
+
+## 2. Actualizar `request.http` con endpoints de Java Spring Boot
+
+```http
+### ====================================
+### CONFIGURACIÓN
+### ====================================
+
+@etherpad_url = http://localhost:9001
+@python_api_url = http://localhost:8000
+@java_api_url = http://localhost:8080
+@api_key = bc7d14f607b1fa3a3cc3c11b30fc69e893ed84dfbddc5e2ea6b6f4805e9bb618
+
+### ====================================
+### ETHERPAD - TEST REQUESTS
+### ====================================
+
+### 1. Verificar Etherpad directamente
+GET {{etherpad_url}}/api/1.3.1/listAllPads?apikey={{api_key}}
+
+### 2. Crear pad directamente con Etherpad
+GET {{etherpad_url}}/api/1.3.1/createPad?apikey={{api_key}}&padID=test-pad-directo&text=Directo%20desde%20Etherpad
+
+### 3. Verificar que el pad se creó
+GET {{etherpad_url}}/api/1.3.1/listAllPads?apikey={{api_key}}
+
+### ====================================
+### PYTHON (FASTAPI)
+### ====================================
+
+### 4. Verificar estado de FastAPI
+GET {{python_api_url}}/
+
+### 5. Crear pad via FastAPI
+POST {{python_api_url}}/pads/create
+Content-Type: application/json
+
+{
+    "pad_id": "test-pad-python",
+    "text": "Pad creado desde Python/FastAPI"
+}
+
+### 6. Leer contenido del pad
+GET {{python_api_url}}/pads/test-pad-python/content
+
+### 7. Actualizar contenido del pad
+POST {{python_api_url}}/pads/test-pad-python/content
+Content-Type: application/json
+
+{
+    "pad_id": "test-pad-python",
+    "text": "Contenido actualizado desde Python/FastAPI"
+}
+
+### 8. Ver revisiones
+GET {{python_api_url}}/pads/test-pad-python/revisions
+
+### 9. Listar todos los pads via FastAPI
+GET {{python_api_url}}/pads
+
+### 10. Obtener URL readonly
+GET {{python_api_url}}/pads/test-pad-python/readonly
+
+### 11. Eliminar pad via FastAPI
+DELETE {{python_api_url}}/pads/test-pad-python
+
+### ====================================
+### JAVA (SPRING BOOT)
+### ====================================
+
+### 12. Health check del servidor Java
+GET {{java_api_url}}/api/etherpad/health
+
+### 13. Listar todos los pads via Java
+GET {{java_api_url}}/api/etherpad/pads
+
+### 14. Crear pad via Java
+POST {{java_api_url}}/api/etherpad/pads
+Content-Type: application/json
+
+{
+    "pad_id": "test-pad-java",
+    "text": "Pad creado desde Spring Boot"
+}
+
+### 15. Obtener contenido del pad via Java
+GET {{java_api_url}}/api/etherpad/pads/test-pad-java/content
+
+### 16. Actualizar contenido del pad via Java
+PUT {{java_api_url}}/api/etherpad/pads/test-pad-java/content
+Content-Type: application/json
+
+{
+    "text": "Contenido actualizado desde Spring Boot"
+}
+
+### 17. Ver revisiones via Java
+GET {{java_api_url}}/api/etherpad/pads/test-pad-java/revisions
+
+### 18. Obtener URL readonly via Java
+GET {{java_api_url}}/api/etherpad/pads/test-pad-java/readonly
+
+### 19. Listar todos los pads nuevamente (debe aparecer el creado)
+GET {{java_api_url}}/api/etherpad/pads
+
+### 20. Eliminar pad via Java
+DELETE {{java_api_url}}/api/etherpad/pads/test-pad-java
+
+### ====================================
+### LIMPIEZA GENERAL
+### ====================================
+
+### 21. Eliminar pad directo de Etherpad
+DELETE {{etherpad_url}}/api/1.3.1/deletePad?apikey={{api_key}}&padID=test-pad-directo
+
+### 22. Limpiar todos los pads (opcional)
+# Primero listar todos los pads
+# GET {{etherpad_url}}/api/1.3.1/listAllPads?apikey={{api_key}}
+# Luego eliminar cada pad individualmente
